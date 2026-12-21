@@ -6,12 +6,22 @@ import numpy as np
 import onnxruntime as ort
 from PIL import Image, ImageOps, UnidentifiedImageError
 from eyeasd.morphology import box_mean, erode, largest_component
+from eyeasd.model_loader import resolve_model
 
 SEG_MODEL_ID = "pamixsun/segformer_for_optic_disc_cup_segmentation"
 _MODELS = Path(__file__).resolve().parent.parent / "models"
 SEG_MODEL_PATH = Path(
     os.environ.get("EYEASD_SEG_MODEL")
-    or next((p for p in (_MODELS / "segformer_disc_cup.fp32.onnx", _MODELS / "segformer_disc_cup.int8.onnx") if p.exists()), "")
+    or next(
+        (
+            p for p in (
+                _MODELS / "segformer_disc_cup.fp32.onnx",
+                _MODELS / "segformer_disc_cup.int8.onnx"
+            )
+            if p.exists()
+        ),
+        _MODELS / "segformer_disc_cup.fp32.onnx"
+    )
 )
 SEG_INPUT = 512
 IMAGENET_MEAN = np.array([0.485, 0.456, 0.406], np.float32)
@@ -80,6 +90,7 @@ def _extent(mask: np.ndarray, axis: int) -> int:
 
 class OpticDiscSegmenter:
     def __init__(self, model_path: Path = SEG_MODEL_PATH):
+        model_path = resolve_model(model_path, "SEG_MODEL_URL")
         self.session = make_session(model_path)
 
     def _probs(self, rgb: np.ndarray) -> np.ndarray:
