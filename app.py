@@ -6,6 +6,9 @@ from typing import Literal
 from fastapi import Depends, FastAPI, Form, HTTPException, Request, Response, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
+# DISCERN PWA IMPORT START
+from pwa_support import install_discern_pwa
+# DISCERN PWA IMPORT END
 from itsdangerous import BadSignature, URLSafeTimedSerializer
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, func, select
@@ -498,5 +501,9 @@ def warmup():
     engine.load()
     return {"ready": True}
 
+
+# DISCERN PWA ROUTES START
+install_discern_pwa(app, ROOT)
+# DISCERN PWA ROUTES END
 
 app.mount("/static", StaticFiles(directory=ROOT / "static"), name="static")
