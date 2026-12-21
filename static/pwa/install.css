@@ -1,0 +1,20 @@
+/* Scoped to the new control. The existing Discern stylesheet is not changed. */
+.discern-install[hidden], .discern-install [hidden] { display: none !important; }
+.discern-install { margin-block: 20px 4px; text-align: start; max-width: 44rem; }
+.discern-install button {
+  display: inline-flex; align-items: center; justify-content: center;
+  gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 8px;
+  background: #fff; border: 1px solid #0b7a6e; color: #08665c;
+  font: inherit; font-weight: 600; cursor: pointer;
+}
+.discern-install button:hover { background: #f0f8f6; }
+.discern-install button:focus-visible { outline: 3px solid #0b7a6e; outline-offset: 3px; }
+.discern-install button:disabled { opacity: .65; cursor: wait; }
+.discern-install-help {
+  margin-top: 12px; border: 1px solid #d4e3df; border-radius: 10px;
+  padding: 14px 16px; background: #f5f9f8; color: #17332e;
+  font: 400 14px/1.6 system-ui, sans-serif;
+}
+.discern-install-help p { margin: 0 0 8px; }
+.discern-install-help p:last-child { margin-bottom: 0; }
+.discern-install-status { font: 400 13px/1.5 system-ui, sans-serif; color: inherit; }
