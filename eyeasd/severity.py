@@ -8,6 +8,7 @@ import numpy as np
 from PIL import Image
 
 from eyeasd.segmentation import make_session
+from eyeasd.model_loader import resolve_model
 
 SEVERITY_CLASSES = ["normal", "mild", "moderate", "severe"]
 INPUT_SIZE = 224
@@ -25,6 +26,7 @@ TRAIN_TIME_BUDGET_S = 40
 
 class FeatureExtractor:
     def __init__(self, model_path: Path = BACKBONE_PATH):
+        model_path = resolve_model(model_path, "RESNET_MODEL_URL")
         self.session = make_session(model_path)
 
     def embed(self, roi: Image.Image) -> np.ndarray:
