@@ -18,6 +18,13 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css">
   <link rel="stylesheet" href="/static/landing.css">
   <link rel="preload" as="image" href="/static/landing/hardware.jpg">
+  <!-- DISCERN PWA HEAD START -->
+  <link rel="manifest" href="/manifest.webmanifest">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Discern">
+  <link rel="stylesheet" href="/static/pwa/install.css">
+  <script defer src="/static/pwa/install.js"></script>
+  <!-- DISCERN PWA HEAD END -->
 </head>
 <body>
   <header class="nav" id="nav">
@@ -47,6 +54,20 @@
             </a>
             <a class="btn btn-line" href="/analyze" data-warm>Open the app</a>
           </div>
+          <!-- DISCERN PWA INSTALL START -->
+          <div class="discern-install" data-discern-install hidden>
+            <button type="button" aria-expanded="false" aria-controls="discern-install-help">
+              Install Discern
+            </button>
+            <div class="discern-install-help" id="discern-install-help" data-discern-instructions hidden>
+              <p><strong>iPhone / iPad:</strong> Open in Safari, tap Share, choose Add to Home Screen, turn on Open as Web App if offered, then Add.</p>
+              <p><strong>Android:</strong> Open in Chrome or Samsung Internet, then use the browser menu and choose Install app or Add to Home screen.</p>
+              <p><strong>Computer:</strong> Use the install option in your browser if available.</p>
+              <p>Discern needs an internet connection to analyze images.</p>
+            </div>
+            <p class="discern-install-status" data-discern-status role="status"></p>
+          </div>
+          <!-- DISCERN PWA INSTALL END -->
         </div>
 
         <figure class="hero-media" data-aos="fade" data-aos-delay="200" data-aos-duration="900">
